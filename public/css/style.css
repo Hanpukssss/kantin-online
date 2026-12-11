@@ -54,5 +54,7 @@ button:hover { background: #18573f; }
 .rincian .garis td { border-top: 1px dashed #ccc; }
 input[type="text"] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 8px; margin-top: 4px; }
 label { display: block; margin-top: 8px; font-size: .9rem; }
+.checkbox-mahasiswa { display: flex; align-items: center; gap: 8px; margin: 10px 0; cursor: pointer; }
+.checkbox-mahasiswa input[type="checkbox"] { width: auto; margin: 0; cursor: pointer; }
 .error { color: #c0392b; font-size: .9rem; min-height: 1em; }
 .terima-kasih { text-align: center; color: #1f6f50; }
