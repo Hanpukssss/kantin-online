@@ -1,25 +1,49 @@
-// Perhitungan harga di BROWSER, untuk ditampilkan ke pembeli sebelum memesan.
-// Aturan lengkap ada di README.md bagian "Aturan Harga".
+// Perhitungan harga di BROWSER, untuk ditampilkan ke pembeli/kasir sebelum transaksi.
+// Mendukung konfigurasi dinamis dari /api/info serta nilai default yang konsisten dengan server.
 
-const PAJAK_PERSEN = 0.1; // pajak 10%
-const DISKON_PERSEN = 0.1; // diskon mahasiswa UMM 10%
-const DISKON_MAKS = 10000; // diskon maksimal Rp10.000 per pesanan
-const BIAYA_LAYANAN = 2000; // biaya layanan per pesanan
+const DEFAULT_HARGA_CFG = {
+  pajak_aktif: true,
+  pajak_persen: 10,
+  pajak_dasar: "setelah_diskon",
+  pajak_pembulatan: "round",
+  biaya_layanan: 2000,
+  diskon_mahasiswa_aktif: true,
+  diskon_mahasiswa_persen: 10,
+  diskon_mahasiswa_maks: 10000,
+};
+
+function roundBrowserWithMode(value, mode) {
+  if (mode === "floor") return Math.floor(value);
+  if (mode === "ceil") return Math.ceil(value);
+  return Math.round(value);
+}
 
 // keranjang: [{ id, nama, harga, jumlah }]
-function hitungRincianBrowser(keranjang, mahasiswa = false) {
-  if (keranjang.length === 0) {
+function hitungRincianBrowser(keranjang, mahasiswa = false, customCfg = null) {
+  const cfg = Object.assign({}, DEFAULT_HARGA_CFG, customCfg || {});
+  if (!keranjang || keranjang.length === 0) {
     return { subtotal: 0, diskon: 0, pajak: 0, biaya_layanan: 0, total: 0 };
   }
 
-  const subtotal = keranjang.reduce((jml, item) => jml + item.harga * item.jumlah, 0);
-  const diskon = mahasiswa ? Math.min(Math.floor(subtotal * DISKON_PERSEN), DISKON_MAKS) : 0;
-  const pajak = Math.round((subtotal - diskon) * PAJAK_PERSEN);
-  const total = subtotal - diskon + pajak + BIAYA_LAYANAN;
+  const subtotal = keranjang.reduce((jml, item) => jml + Number(item.harga) * Number(item.jumlah), 0);
 
-  return { subtotal, diskon, pajak, biaya_layanan: BIAYA_LAYANAN, total };
+  let diskon = 0;
+  if (mahasiswa && cfg.diskon_mahasiswa_aktif && subtotal > 0) {
+    const rawDiskon = Math.floor(subtotal * (Number(cfg.diskon_mahasiswa_persen) / 100));
+    diskon = Number(cfg.diskon_mahasiswa_maks) > 0 ? Math.min(rawDiskon, Number(cfg.diskon_mahasiswa_maks)) : rawDiskon;
+  }
+  diskon = Math.min(diskon, subtotal);
+
+  const dasarPajak = cfg.pajak_dasar === "sebelum_diskon" ? subtotal : Math.max(0, subtotal - diskon);
+  const pajak = cfg.pajak_aktif
+    ? roundBrowserWithMode(dasarPajak * (Number(cfg.pajak_persen) / 100), cfg.pajak_pembulatan)
+    : 0;
+  const biaya_layanan = subtotal>0 ? Number(cfg.biaya_layanan)||0 : 0;
+  const total = subtotal - diskon + pajak + biaya_layanan;
+
+  return { subtotal, diskon, pajak, biaya_layanan, total };
 }
 
 function formatRupiah(angka) {
-  return "Rp" + Number(angka).toLocaleString("id-ID");
+  return "Rp" + Number(angka || 0).toLocaleString("id-ID");
 }

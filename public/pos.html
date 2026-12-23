@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kasir POS - Kantin Reyhan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/kantin.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-shell">
+    <aside class="app-sidebar no-print" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><path d="M5 12a7 7 0 0 0 14 0"/><path d="M9 5c0 1.5-1 2-1 3.5"/><path d="M12 4c0 1.5-1 2-1 3.5"/><path d="M15 5c0 1.5-1 2-1 3.5"/><path d="M7 19h10"/></svg>
+        </div>
+        <div class="brand-meta">
+          <strong id="sidebar-brand-name">Kantin Reyhan</strong>
+          <span>POS & Management</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" id="btn-sidebar-logout"></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar no-print">
+        <div class="topbar-left">
+          <button type="button" class="btn-menu-mobile" id="btn-menu-mobile" aria-label="Buka menu"></button>
+          <div class="topbar-title">
+            <h1 id="topbar-page-title">Kasir (POS)</h1>
+            <span id="topbar-date">Memuat...</span>
+          </div>
+        </div>
+        <div class="topbar-right" id="topbar-user"></div>
+      </header>
+
+      <main class="page-body">
+<section class="counter"><h2>Pembayaran</h2>
+<form id="lookup"><label>Kode pesanan<input id="code" required placeholder="KR-…" autocomplete="off"></label><button>Cari pesanan</button></form>
+<p id="posError" role="alert"></p><div id="payment"></div>
+<details open><summary>Transaksi terbaru</summary><div id="recent"></div></details></section>
+<section class="shop" aria-label="Penjualan langsung">
+  <div class="intro"><div><h2>Penjualan langsung</h2><span id="brand">Kantin Reyhan</span> · <span id="location"></span></div>
+  <div><strong id="opening"></strong><details><summary>Jam layanan WIB</summary><div id="schedule"></div></details></div></div>
+  <div class="shop-grid">
+    <section>
+      <label class="search">Cari menu<input type="search" id="search" placeholder="Nama makanan atau minuman"></label>
+      <div id="filters"></div>
+      <p role="status" id="notice">Memuat menu…</p>
+      <button id="retry" hidden>Coba Lagi</button>
+      <div id="catalog"></div>
+    </section>
+    <aside class="basket" id="basket" tabindex="-1">
+      <div class="basket-heading"><h2>Keranjang</h2><span id="basket-count" aria-live="polite">0 item</span></div>
+      <div id="cart"></div>
+      <form id="checkout" hidden>
+        <label>Nama panggilan<input required maxlength="60" name="nama_pembeli" autocomplete="given-name"></label>
+        <label>Tipe pesanan<select required name="tipe_pesanan"><option value="">Pilih tipe</option><option value="dine_in">Makan di tempat</option><option value="takeaway">Dibawa pulang</option></select></label>
+        <label>Catatan (opsional)<textarea maxlength="200" name="catatan" rows="2"></textarea></label>
+        <label id="student"><input type="checkbox" id="umm"> Mahasiswa UMM</label>
+        <div id="totals"></div>
+        <p id="instruction"></p>
+        <p role="alert" id="problem"></p>
+        <button id="submitOrder">Buat Pesanan</button>
+        <a href="#search">Kembali ke menu</a>
+      </form>
+    </aside>
+  </div>
+  <button id="cartBar" hidden></button>
+</section></main></div></div><script src="/js/harga.js"></script><script src="/js/common.js"></script><script src="/js/pos.js"></script><script src="/js/app.js"></script></body></html>
